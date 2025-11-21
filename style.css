@@ -196,6 +196,15 @@ table tr:nth-child(even) {
   background-color: #f9f9f9;
 }
 
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  min-width: 700px;
+}
+
 .btn-edit,
 .btn-delete {
   padding: 5px 8px;

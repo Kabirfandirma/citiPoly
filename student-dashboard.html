@@ -87,23 +87,27 @@
       <!-- Previous Reports Table -->
       <section class="report-table-section">
         <h2>Your Previous Reports</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Session</th>
-              <th>Semester</th>
-              <th>Department</th>
-              <th>Course</th>
-              <th>Report</th>
-              <th>Status</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="reportTableBody">
-            <!-- Dynamic rows will appear here -->
-          </tbody>
-        </table>
+
+        <!-- Responsive wrapper -->
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Session</th>
+                <th>Semester</th>
+                <th>Department</th>
+                <th>Course</th>
+                <th>Report</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="reportTableBody">
+              <!-- Dynamic rows will appear here -->
+            </tbody>
+          </table>
+        </div>
       </section>
     </main>
 
@@ -112,7 +116,7 @@
     </footer>
 
     <script>
-      // Example: Add submitted report to table
+      // Add submitted report to table
       document
         .getElementById("reportForm")
         .addEventListener("submit", function (e) {
@@ -140,15 +144,18 @@
           const tbody = document.getElementById("reportTableBody");
           const row = document.createElement("tr");
           row.innerHTML = `
-        <td>${date}</td>
-        <td>${session}</td>
-        <td>${semester}</td>
-        <td>${department}</td>
-        <td>${course}</td>
-        <td>${report}</td>
-        <td>Pending</td>
-        <td><button class="btn-edit">Edit</button> <button class="btn-delete">Delete</button></td>
-      `;
+          <td>${date}</td>
+          <td>${session}</td>
+          <td>${semester}</td>
+          <td>${department}</td>
+          <td>${course}</td>
+          <td>${report}</td>
+          <td>Pending</td>
+          <td>
+            <button class="btn-edit">Edit</button>
+            <button class="btn-delete">Delete</button>
+          </td>
+        `;
           tbody.appendChild(row);
 
           // Reset form
