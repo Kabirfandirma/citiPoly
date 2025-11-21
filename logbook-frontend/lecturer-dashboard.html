@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lecturer Dashboard - Automated Logbook</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="header-container">
+        <h1>Automated Students Practical Logbook</h1>
+        <p>Welcome, <strong>Dr. Oyiz</strong> (Lecturer)</p>
+      </div>
+    </header>
+
+    <!-- Dashboard Main -->
+    <main class="dashboard-container">
+      <!-- Submitted Reports Table -->
+      <section class="report-table-section">
+        <h2>Submitted Reports</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Student</th>
+              <th>Session</th>
+              <th>Semester</th>
+              <th>Department</th>
+              <th>Course</th>
+              <th>Report</th>
+              <th>Status</th>
+              <th>Score</th>
+              <th>Remarks</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="reportTableBody">
+            <!-- Dynamic rows will appear here -->
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2025 Abuja City Polytechnic.</p>
+    </footer>
+
+    <script>
+      // Example: populate table with sample data
+      const reports = [
+        {
+          date: "2025-11-01",
+          student: "Kabir Fandirma",
+          session: "ND1",
+          semester: "1",
+          department: "Engineering",
+          course: "Computer Science",
+          report: "Completed lab exercise 1",
+          status: "Pending",
+          score: "",
+          remarks: "",
+        },
+        {
+          date: "2025-11-02",
+          student: "Aisha Bello",
+          session: "ND1",
+          semester: "1",
+          department: "Arts",
+          course: "Fine Arts",
+          report: "Completed drawing assignment",
+          status: "Pending",
+          score: "",
+          remarks: "",
+        },
+      ];
+
+      const tbody = document.getElementById("reportTableBody");
+
+      function renderReports() {
+        tbody.innerHTML = "";
+        reports.forEach((r, index) => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+          <td>${r.date}</td>
+          <td>${r.student}</td>
+          <td>${r.session}</td>
+          <td>${r.semester}</td>
+          <td>${r.department}</td>
+          <td>${r.course}</td>
+          <td>${r.report}</td>
+          <td>${r.status}</td>
+          <td><input type="number" min="0" max="100" class="score-input" data-index="${index}" value="${r.score}"></td>
+          <td><input type="text" class="remarks-input" data-index="${index}" value="${r.remarks}"></td>
+          <td>
+            <button class="btn-approve" data-index="${index}">Approve</button>
+            <button class="btn-reject" data-index="${index}">Reject</button>
+          </td>
+        `;
+          tbody.appendChild(row);
+        });
+      }
+
+      renderReports();
+
+      // Handle approve/reject buttons
+      tbody.addEventListener("click", function (e) {
+        if (e.target.classList.contains("btn-approve")) {
+          const i = e.target.getAttribute("data-index");
+          reports[i].status = "Approved";
+          reports[i].score = document.querySelector(
+            `.score-input[data-index="${i}"]`
+          ).value;
+          reports[i].remarks = document.querySelector(
+            `.remarks-input[data-index="${i}"]`
+          ).value;
+          renderReports();
+        }
+
+        if (e.target.classList.contains("btn-reject")) {
+          const i = e.target.getAttribute("data-index");
+          reports[i].status = "Rejected";
+          renderReports();
+        }
+      });
+    </script>
+  </body>
+</html>

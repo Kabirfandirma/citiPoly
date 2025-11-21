@@ -1,0 +1,404 @@
+/* Index Styling for Logbook Frontend */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #185caa, #f58001);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff;
+}
+
+header {
+  text-align: center;
+  padding: 1.5rem 0;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+
+header p {
+  font-size: 1rem;
+  color: #f2f2f2;
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+}
+
+.login-form {
+  background-color: #fff;
+  color: #333;
+  padding: 2rem;
+  border-radius: 80px;
+  width: 350px;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  margin: 9px;
+}
+
+.login-form h2 {
+  text-align: center;
+  margin-bottom: 1.2rem;
+  color: #185caa;
+}
+
+.login-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.login-form input,
+.login-form select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.login-form input:focus,
+.login-form select:focus {
+  border-color: #f58001;
+}
+
+.login-form button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background-color: #185caa;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 90px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.login-form button:hover {
+  background-color: #f58001;
+}
+
+.note {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #f2af0d;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem 0;
+  background-color: rgba(0, 0, 0, 0.2);
+  font-size: 0.85rem;
+}
+/* Student dashboard styling for Logbook Frontend */
+/* Dashboard layout */
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  gap: 2rem;
+  min-height: 70vh;
+}
+
+h2 {
+  color: #185caa;
+  margin-bottom: 1rem;
+}
+
+.report-form-section,
+.report-table-section {
+  width: 100%;
+  max-width: 900px;
+  background-color: #fff;
+  padding: 1.5rem 2rem;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  color: #333;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #f58001;
+}
+
+.btn-submit {
+  padding: 10px 15px;
+  background-color: #185caa;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-submit:hover {
+  background-color: #f58001;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+table th,
+table td {
+  padding: 10px;
+  border: 1px solid #ccc;
+  text-align: left;
+}
+
+table th {
+  background-color: #185caa;
+  color: #fff;
+}
+
+table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.btn-edit,
+.btn-delete {
+  padding: 5px 8px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  color: #fff;
+  margin-right: 5px;
+}
+
+.btn-edit {
+  background-color: #f2af0d;
+}
+
+.btn-edit:hover {
+  background-color: #f58001;
+}
+
+.btn-delete {
+  background-color: #185caa;
+}
+
+.btn-delete:hover {
+  background-color: #f58001;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  background-color: rgba(24, 92, 170, 0.8);
+  color: #fff;
+}
+
+/* Lecturer Dashboard Table */
+.report-table-section {
+  width: 100%;
+  max-width: 1200px;
+  background-color: #fff;
+  padding: 1.5rem 2rem;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  color: #333;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+table th,
+table td {
+  padding: 10px;
+  border: 1px solid #ccc;
+  text-align: left;
+}
+
+table th {
+  background-color: #185caa;
+  color: #fff;
+}
+
+table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.score-input,
+.remarks-input {
+  width: 70px;
+  padding: 3px 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.btn-approve,
+.btn-reject {
+  padding: 5px 8px;
+  border: none;
+  border-radius: 5px;
+  color: #fff;
+  cursor: pointer;
+  margin-right: 5px;
+}
+
+.btn-approve {
+  background-color: #f2af0d;
+}
+
+.btn-approve:hover {
+  background-color: #f58001;
+}
+
+.btn-reject {
+  background-color: #185caa;
+}
+
+.btn-reject:hover {
+  background-color: #f58001;
+}
+
+/*admin dashboard styling for Logbook Frontend */
+/* Users Management & Assign Lecturer Section */
+.user-management-section,
+.assign-lecturer-section,
+.report-table-section {
+  width: 100%;
+  max-width: 1200px;
+  background-color: #fff;
+  padding: 1.5rem 2rem;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  color: #333;
+  margin-bottom: 2rem;
+}
+
+.btn-add-user,
+.btn-submit {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.btn-add-user {
+  background-color: #185caa;
+}
+
+.btn-add-user:hover {
+  background-color: #f58001;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #f58001;
+}
+
+/* Table styling same as lecturer dashboard */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+table th,
+table td {
+  padding: 10px;
+  border: 1px solid #ccc;
+  text-align: left;
+}
+
+table th {
+  background-color: #185caa;
+  color: #fff;
+}
+
+table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.btn-edit,
+.btn-delete {
+  padding: 5px 8px;
+  border: none;
+  border-radius: 5px;
+  color: #fff;
+  cursor: pointer;
+  margin-right: 5px;
+}
+
+.btn-edit {
+  background-color: #f2af0d;
+}
+
+.btn-edit:hover {
+  background-color: #f58001;
+}
+
+.btn-delete {
+  background-color: #185caa;
+}
+
+.btn-delete:hover {
+  background-color: #f58001;
+}

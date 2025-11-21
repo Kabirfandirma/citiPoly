@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Automated Logbook</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="header-container">
+        <h1>Automated Students Practical Logbook</h1>
+        <p>Welcome, <strong>Admin</strong> (Mr. Oyiz)</p>
+      </div>
+    </header>
+
+    <!-- Dashboard Main -->
+    <main class="dashboard-container">
+      <!-- Users Management Section -->
+      <section class="user-management-section">
+        <h2>Manage Users</h2>
+        <button
+          class="btn-add-user"
+          onclick="alert('Add Student/Lecturer form will appear')"
+        >
+          Add User
+        </button>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Role</th>
+              <th>Department</th>
+              <th>Email</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody">
+            <!-- Dynamic users rows -->
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Assign Lecturer Section -->
+      <section class="assign-lecturer-section">
+        <h2>Assign Lecturer to Courses</h2>
+        <form id="assignForm">
+          <div class="form-group">
+            <label for="lecturer">Lecturer:</label>
+            <select id="lecturer" required>
+              <option value="">-- Select Lecturer --</option>
+              <option value="Dr. Musa">Dr. Musa</option>
+              <option value="Dr. Aisha">Dr. Aisha</option>
+              <option value="Dr. Oyiz">Dr. Oyiz</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="course">Course:</label>
+            <input type="text" id="course" placeholder="Course Name" required />
+          </div>
+          <button type="submit" class="btn-submit">Assign</button>
+        </form>
+      </section>
+
+      <!-- All Reports Section -->
+      <section class="report-table-section">
+        <h2>All Student Reports</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Student</th>
+              <th>Session</th>
+              <th>Semester</th>
+              <th>Department</th>
+              <th>Course</th>
+              <th>Report</th>
+              <th>Status</th>
+              <th>Score</th>
+              <th>Remarks</th>
+            </tr>
+          </thead>
+          <tbody id="allReportsBody">
+            <!-- Dynamic report rows -->
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2025 Abuja City Polytechnic.</p>
+    </footer>
+
+    <script>
+      // Sample users data
+      const users = [
+        {
+          name: "Kabir Fandirma",
+          role: "Student",
+          department: "Engineering",
+          email: "Kabir@example.com",
+        },
+        {
+          name: "Aisha Bello",
+          role: "Student",
+          department: "Arts",
+          email: "aisha@example.com",
+        },
+        {
+          name: "Dr. Musa",
+          role: "Lecturer",
+          department: "Engineering",
+          email: "musa@example.com",
+        },
+      ];
+
+      const usersTableBody = document.getElementById("usersTableBody");
+      function renderUsers() {
+        usersTableBody.innerHTML = "";
+        users.forEach((u, index) => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+          <td>${u.name}</td>
+          <td>${u.role}</td>
+          <td>${u.department}</td>
+          <td>${u.email}</td>
+          <td>
+            <button class="btn-edit" data-index="${index}">Edit</button>
+            <button class="btn-delete" data-index="${index}">Delete</button>
+          </td>
+        `;
+          usersTableBody.appendChild(row);
+        });
+      }
+      renderUsers();
+
+      // Sample reports data
+      const reports = [
+        {
+          date: "2025-11-01",
+          student: "Kabir Fandirma",
+          session: "ND1",
+          semester: "1",
+          department: "Engineering",
+          course: "Computer Science",
+          report: "Lab exercise 1",
+          status: "Approved",
+          score: "90",
+          remarks: "Good",
+        },
+        {
+          date: "2025-11-02",
+          student: "Aisha Bello",
+          session: "ND1",
+          semester: "1",
+          department: "Arts",
+          course: "Fine Arts",
+          report: "Drawing Assignment",
+          status: "Pending",
+          score: "",
+          remarks: "",
+        },
+      ];
+
+      const allReportsBody = document.getElementById("allReportsBody");
+      function renderReports() {
+        allReportsBody.innerHTML = "";
+        reports.forEach((r) => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+          <td>${r.date}</td>
+          <td>${r.student}</td>
+          <td>${r.session}</td>
+          <td>${r.semester}</td>
+          <td>${r.department}</td>
+          <td>${r.course}</td>
+          <td>${r.report}</td>
+          <td>${r.status}</td>
+          <td>${r.score}</td>
+          <td>${r.remarks}</td>
+        `;
+          allReportsBody.appendChild(row);
+        });
+      }
+      renderReports();
+
+      // Assign Lecturer Form
+      document
+        .getElementById("assignForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const lecturer = document.getElementById("lecturer").value;
+          const course = document.getElementById("course").value.trim();
+          if (!lecturer || !course) {
+            alert("Please select lecturer and enter course.");
+            return;
+          }
+          alert(`Lecturer ${lecturer} assigned to ${course} successfully!`);
+          this.reset();
+        });
+    </script>
+  </body>
+</html>

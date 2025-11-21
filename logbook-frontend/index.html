@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Automated Students Practical Logbook - Login</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Abuja City Polytechnic</h1>
+      <p>Automated Students Practical Logbook System</p>
+    </header>
+
+    <main class="login-container">
+      <form class="login-form" id="loginForm">
+        <h2>Login</h2>
+        <label for="role">Select Role:</label>
+        <select id="role" required>
+          <option value="">-- Select Role --</option>
+          <option value="student">Student</option>
+          <option value="lecturer">Lecturer</option>
+          <option value="admin">Admin</option>
+        </select>
+
+        <label for="matric">Matric Number / ID:</label>
+        <input
+          type="text"
+          id="matric"
+          placeholder="Enter your Matric Number"
+          required
+        />
+
+        <label for="password">Password:</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter your Password"
+          required
+        />
+
+        <button type="submit">Login</button>
+        <!-- <p class="note">Powered by <strong>KAFAN Digitals</strong></p> -->
+      </form>
+    </main>
+
+    <footer>
+      <p>© 2025 Abuja City Polytechnic. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
